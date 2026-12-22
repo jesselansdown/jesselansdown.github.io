@@ -3,6 +3,7 @@
   <canvas id="graph-banner-canvas" aria-hidden="true"></canvas>
 
   <div class="wrapper graph-header-wrapper">
+
     <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
 
     <nav class="site-nav">
@@ -26,6 +27,18 @@
           <a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
           {%- endif -%}
         {%- endfor -%}
+          <div class="theme-switch">
+          <button type="button" data-mode="light"
+                  title="Day mode" aria-label="Day mode">
+              ☀
+          </button>
+
+          <button type="button" data-mode="dark"
+                  title="Night mode" aria-label="Night mode">
+              ☾
+          </button>
+        </div>
+
       </div>
     </nav>
   </div>

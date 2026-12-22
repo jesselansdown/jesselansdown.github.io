@@ -159,3 +159,116 @@ $on-laptop:        800px;
     opacity: 0.55;
   }
 }
+
+/* Dark mode */
+@mixin dark-mode {
+    color-scheme: dark;
+
+    body {
+        background-color: #1e1e1e;
+        color: #dddddd;
+    }
+
+    /* Links */
+    a {
+        color: #80b7ff;
+    }
+
+    a:visited {
+        color: #b0a0e8;
+    }
+
+    a:hover {
+        color: #c4deff;
+    }
+
+    /* Header and navigation */
+    .site-header {
+        background-color: #1e1e1e;
+        border-top-color: #555555;
+        border-bottom-color: #444444;
+    }
+
+    .site-title,
+    .site-title:visited,
+    .site-nav .page-link {
+        color: #dddddd;
+    }
+
+    /* Mobile navigation */
+    @media screen and (max-width: $on-palm) {
+        .site-nav,
+        .graph-site-header .site-nav .page-link {
+            background-color: #252525;
+            border-color: #444444;
+        }
+
+        .site-nav .menu-icon svg path {
+            fill: #dddddd;
+        }
+    }
+
+    /* Footer */
+    .site-footer {
+        border-top-color: #444444;
+    }
+
+    .footer-col-wrapper,
+    .post-meta {
+        color: #aaaaaa;
+    }
+
+    /* Code blocks */
+    pre, code, .highlight {
+        background-color: #292929;
+        border-color: #444444;
+    }
+
+    /* Horizontal rules */
+    hr {
+        border-color: #444444;
+    }
+}
+
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-left: 12px;
+    gap: 5px;
+}
+
+/* Default light mode */
+:root {
+    color-scheme: light;
+}
+
+/* Manually selected dark mode */
+:root[data-theme="dark"] {
+    @include dark-mode;
+}
+
+/* Automatically follow system appearance */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        @include dark-mode;
+    }
+}
+
+.theme-switch button {
+    background: transparent;
+    color: inherit;
+    border: none;
+    border-radius: 4px;
+    font-size: 20px;
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+.theme-switch button:hover {
+    background: rgba(128, 128, 128, 0.15);
+}
+
+.theme-switch button[aria-pressed="true"] {
+    background: rgba(128, 128, 128, 0.25);
+}
