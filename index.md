@@ -15,4 +15,14 @@ Before coming to Galway I was a [Japan Society for the Promotion of Science (JSP
 
 For a bit of fun, you can see my mathematical ["genealogy"](https://www.mathgenealogy.org/id.php?id=272900) below. Click to zoom.
 
-[![Genealogy](/assets/Jesse_Lansdown_Mathematical_Genealogy.png)](/assets/Jesse_Lansdown_Mathematical_Genealogy.png)
+<a class="theme-image-light"
+   href="/assets/Jesse_Lansdown_Mathematical_Genealogy.png">
+    <img src="/assets/Jesse_Lansdown_Mathematical_Genealogy.png"
+         alt="Mathematical genealogy">
+</a>
+
+<a class="theme-image-dark"
+   href="/assets/Jesse_Lansdown_Mathematical_Genealogy.png">
+    <img src="/assets/Jesse_Lansdown_Mathematical_Genealogy_dark_mode.png"
+         alt="Mathematical genealogy">
+</a>

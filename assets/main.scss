@@ -228,6 +228,23 @@ $on-laptop:        800px;
     hr {
         border-color: #444444;
     }
+
+    .theme-image-light {
+        display: none;
+    }
+
+    .theme-image-dark {
+        display: inline-block;
+    }
+
+}
+
+.theme-image-light {
+    display: inline-block;
+}
+
+.theme-image-dark {
+    display: none;
 }
 
 .theme-switch {
