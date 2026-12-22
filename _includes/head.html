@@ -1,39 +1,45 @@
 <head>
 
-<script>
-(function () {
-    const root = document.documentElement;
+  <script>
+  (function () {
+      const root = document.documentElement;
 
-    // Restore the saved appearance preference.
-    const savedTheme = localStorage.getItem("site-theme");
+      // Safely restore the saved theme.
+      try {
+          const savedTheme = localStorage.getItem("site-theme");
 
-    if (savedTheme === "light" || savedTheme === "dark") {
-        root.setAttribute("data-theme", savedTheme);
-    }
+          if (savedTheme === "light" || savedTheme === "dark") {
+              root.setAttribute("data-theme", savedTheme);
+          }
+      } catch (e) {}
 
-    document.addEventListener("DOMContentLoaded", function () {
-        const buttons = document.querySelectorAll(
-            ".theme-switch button"
-        );
+      document.addEventListener("DOMContentLoaded", function () {
+          const buttons = document.querySelectorAll(
+              ".theme-switch button"
+          );
 
-        buttons.forEach(function (button) {
-            button.addEventListener("click", function () {
-                const theme = button.dataset.mode;
+          buttons.forEach(function (button) {
+              button.addEventListener("click", function () {
+                  const theme = button.dataset.mode;
 
-                root.setAttribute("data-theme", theme);
-                localStorage.setItem("site-theme", theme);
+                  root.setAttribute("data-theme", theme);
 
-                buttons.forEach(function (b) {
-                    b.setAttribute(
-                        "aria-pressed",
-                        b.dataset.mode === theme
-                    );
-                });
-            });
-        });
-    });
-})();
-</script>
+                  // Safely save the selected theme.
+                  try {
+                      localStorage.setItem("site-theme", theme);
+                  } catch (e) {}
+
+                  buttons.forEach(function (b) {
+                      b.setAttribute(
+                          "aria-pressed",
+                          b.dataset.mode === theme
+                      );
+                  });
+              });
+          });
+      });
+  })();
+  </script>
 
   <link rel="shortcut icon" href="/favicon.ico?">
   <meta charset="utf-8">
